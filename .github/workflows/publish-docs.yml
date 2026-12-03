@@ -1,0 +1,138 @@
+name: Publish documentation
+
+on:
+  workflow_run:
+    workflows:
+      - Documentation
+    types:
+      - completed
+
+permissions:
+  actions: read
+  contents: read
+  pull-requests: read
+
+jobs:
+  publish:
+    if: >-
+      github.repository == 'csplib/csplib' &&
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.path == '.github/workflows/docs.yml' &&
+      (github.event.workflow_run.event == 'pull_request' ||
+       (github.event.workflow_run.head_repository.id == github.event.repository.id &&
+        (github.event.workflow_run.event == 'workflow_dispatch' ||
+         (github.event.workflow_run.event == 'push' && github.event.workflow_run.head_branch == 'main'))))
+    runs-on: ubuntu-latest
+    concurrency:
+      group: csplib-publish-${{ github.event.workflow_run.event == 'pull_request' && 'previews' || 'production' }}
+      queue: max
+    steps:
+      - name: Resolve destination
+        id: target
+        uses: actions/github-script@v8
+        with:
+          script: |
+            const run = context.payload.workflow_run;
+            if (run.event !== 'pull_request') {
+              core.setOutput('repository', 'csplib-builds');
+              core.setOutput('folder', '.');
+              return;
+            }
+
+            // Fork runs can have an empty pull_requests array. Treat the number in
+            // the build title as a hint and verify the source against the open PR.
+            const match = /^Preview PR #([1-9]\d*)$/.exec(run.display_title);
+            if (!match) throw new Error('Missing PR number in build title');
+            const number = Number(match[1]);
+            const {data: pr} = await github.rest.pulls.get({...context.repo, pull_number: number});
+            if (pr.state !== 'open' || !run.head_repository || pr.head.repo?.id !== run.head_repository.id ||
+                pr.head.ref !== run.head_branch || pr.head.sha !== run.head_sha ||
+                (run.pull_requests.length && !run.pull_requests.some(p => p.number === number))) {
+              core.notice('The build does not match the current head of this open PR.');
+              return;
+            }
+            core.setOutput('repository', 'csplib-PR-builds');
+            core.setOutput('folder', 'PR-' + number);
+            core.setOutput('pr', number);
+
+      - name: Check out the default branch for deployment
+        if: steps.target.outputs.repository
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+
+      - name: Download the generated site
+        if: steps.target.outputs.repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+          ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
+        run: |
+          gh run download "$RUN_ID" --repo "$GITHUB_REPOSITORY" --name "site-$ATTEMPT" --dir site
+          # Only ordinary site files may be copied into the Pages repository.
+          unexpected=$(find site \( -name '.*' -o ! -type f ! -type d \) -printf x -quit)
+          test -z "$unexpected" && test -f site/index.html
+
+      - name: Create deployment token
+        if: steps.target.outputs.repository
+        id: deploy-token
+        uses: actions/create-github-app-token@v2
+        with:
+          app-id: ${{ secrets.CSPLIB_BOT_ID }}
+          private-key: ${{ secrets.CSPLIB_BOT_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+          repositories: ${{ steps.target.outputs.repository }}
+          permission-contents: write
+
+      - name: Deploy site
+        if: steps.target.outputs.repository
+        uses: JamesIves/github-pages-deploy-action@v4
+        with:
+          repository-name: csplib/${{ steps.target.outputs.repository }}
+          branch: gh-pages
+          token: ${{ steps.deploy-token.outputs.token }}
+          folder: site
+          target-folder: ${{ steps.target.outputs.folder }}
+          clean-exclude: CNAME
+          commit-message: "Actions: Deploy ${{ steps.target.outputs.folder }} from ${{ github.event.workflow_run.head_sha }}"
+          force: false
+
+      - name: Create PR comment token
+        if: steps.target.outputs.pr
+        id: bot-token
+        uses: actions/create-github-app-token@v2
+        with:
+          app-id: ${{ secrets.CSPLIB_BOT_ID }}
+          private-key: ${{ secrets.CSPLIB_BOT_PRIVATE_KEY }}
+          permission-pull-requests: write
+
+      - name: Update the preview comment
+        if: steps.target.outputs.pr
+        uses: actions/github-script@v8
+        env:
+          PR_NUMBER: ${{ steps.target.outputs.pr }}
+          BOT: ${{ steps.bot-token.outputs.app-slug }}[bot]
+        with:
+          github-token: ${{ steps.bot-token.outputs.token }}
+          script: |
+            const number = Number(process.env.PR_NUMBER);
+            const issue = {...context.repo, issue_number: number};
+            const marker = '<!-- csplib-preview -->';
+            const body = [
+              marker, '## Build Preview', '',
+              `Preview: https://csplib.github.io/csplib-PR-builds/PR-${number}/`, '',
+              'This will be automatically updated if more commits are added.'
+            ].join('\n');
+            const comments = await github.paginate(github.rest.issues.listComments, {...issue, per_page: 100});
+            const [current, ...duplicates] = comments.filter(c =>
+              c.user.login === process.env.BOT && c.body?.startsWith(marker + '\n')
+            ).reverse();
+            if (current) {
+              await github.rest.issues.updateComment({...context.repo, comment_id: current.id, body});
+            } else {
+              await github.rest.issues.createComment({...issue, body});
+            }
+            for (const comment of duplicates) {
+              await github.rest.issues.deleteComment({...context.repo, comment_id: comment.id});
+            }
