@@ -1,0 +1,446 @@
+{
+  "A01_kneser_suff_5_2": {
+    "instance_id": "A01_kneser_suff_5_2",
+    "root_id": "n0",
+    "claimed_objective": "7/5",
+    "tree_nodes": [
+      {
+        "node_id": "n2",
+        "kind": "leaf",
+        "action_id": "avoid_2"
+      },
+      {
+        "node_id": "n3",
+        "kind": "leaf",
+        "action_id": "avoid_1"
+      },
+      {
+        "node_id": "n1",
+        "kind": "query",
+        "query_id": "has_1",
+        "yes_child": "n2",
+        "no_child": "n3"
+      },
+      {
+        "node_id": "n4",
+        "kind": "leaf",
+        "action_id": "avoid_0"
+      },
+      {
+        "node_id": "n0",
+        "kind": "query",
+        "query_id": "has_0",
+        "yes_child": "n1",
+        "no_child": "n4"
+      }
+    ]
+  },
+  "A02_kneser_suff_7_3": {
+    "instance_id": "A02_kneser_suff_7_3",
+    "root_id": "n0",
+    "claimed_objective": "11/7",
+    "tree_nodes": [
+      {
+        "node_id": "n3",
+        "kind": "leaf",
+        "action_id": "avoid_3"
+      },
+      {
+        "node_id": "n4",
+        "kind": "leaf",
+        "action_id": "avoid_2"
+      },
+      {
+        "node_id": "n2",
+        "kind": "query",
+        "query_id": "has_2",
+        "yes_child": "n3",
+        "no_child": "n4"
+      },
+      {
+        "node_id": "n5",
+        "kind": "leaf",
+        "action_id": "avoid_1"
+      },
+      {
+        "node_id": "n1",
+        "kind": "query",
+        "query_id": "has_1",
+        "yes_child": "n2",
+        "no_child": "n5"
+      },
+      {
+        "node_id": "n6",
+        "kind": "leaf",
+        "action_id": "avoid_0"
+      },
+      {
+        "node_id": "n0",
+        "kind": "query",
+        "query_id": "has_0",
+        "yes_child": "n1",
+        "no_child": "n6"
+      }
+    ]
+  },
+  "A03_kneser_suff_9_4": {
+    "instance_id": "A03_kneser_suff_9_4",
+    "root_id": "n0",
+    "claimed_objective": "209/126",
+    "tree_nodes": [
+      {
+        "node_id": "n4",
+        "kind": "leaf",
+        "action_id": "avoid_4"
+      },
+      {
+        "node_id": "n5",
+        "kind": "leaf",
+        "action_id": "avoid_3"
+      },
+      {
+        "node_id": "n3",
+        "kind": "query",
+        "query_id": "has_3",
+        "yes_child": "n4",
+        "no_child": "n5"
+      },
+      {
+        "node_id": "n6",
+        "kind": "leaf",
+        "action_id": "avoid_2"
+      },
+      {
+        "node_id": "n2",
+        "kind": "query",
+        "query_id": "has_2",
+        "yes_child": "n3",
+        "no_child": "n6"
+      },
+      {
+        "node_id": "n7",
+        "kind": "leaf",
+        "action_id": "avoid_1"
+      },
+      {
+        "node_id": "n1",
+        "kind": "query",
+        "query_id": "has_1",
+        "yes_child": "n2",
+        "no_child": "n7"
+      },
+      {
+        "node_id": "n8",
+        "kind": "leaf",
+        "action_id": "avoid_0"
+      },
+      {
+        "node_id": "n0",
+        "kind": "query",
+        "query_id": "has_0",
+        "yes_child": "n1",
+        "no_child": "n8"
+      }
+    ]
+  },
+  "A04_pg2_q2_fano_helly_gap": {
+    "instance_id": "A04_pg2_q2_fano_helly_gap",
+    "root_id": "n0",
+    "claimed_objective": "11/7",
+    "tree_nodes": [
+      {
+        "node_id": "n1",
+        "kind": "leaf",
+        "action_id": "line_0"
+      },
+      {
+        "node_id": "n3",
+        "kind": "leaf",
+        "action_id": "line_1"
+      },
+      {
+        "node_id": "n4",
+        "kind": "leaf",
+        "action_id": "line_4"
+      },
+      {
+        "node_id": "n2",
+        "kind": "query",
+        "query_id": "in_line_1",
+        "yes_child": "n3",
+        "no_child": "n4"
+      },
+      {
+        "node_id": "n0",
+        "kind": "query",
+        "query_id": "in_line_0",
+        "yes_child": "n1",
+        "no_child": "n2"
+      }
+    ]
+  },
+  "A05_pg2_q3_plane_helly_gap": {
+    "instance_id": "A05_pg2_q3_plane_helly_gap",
+    "root_id": "n0",
+    "claimed_objective": "28/13",
+    "tree_nodes": [
+      {
+        "node_id": "n1",
+        "kind": "leaf",
+        "action_id": "line_0"
+      },
+      {
+        "node_id": "n3",
+        "kind": "leaf",
+        "action_id": "line_1"
+      },
+      {
+        "node_id": "n5",
+        "kind": "leaf",
+        "action_id": "line_2"
+      },
+      {
+        "node_id": "n6",
+        "kind": "leaf",
+        "action_id": "line_9"
+      },
+      {
+        "node_id": "n4",
+        "kind": "query",
+        "query_id": "in_line_2",
+        "yes_child": "n5",
+        "no_child": "n6"
+      },
+      {
+        "node_id": "n2",
+        "kind": "query",
+        "query_id": "in_line_1",
+        "yes_child": "n3",
+        "no_child": "n4"
+      },
+      {
+        "node_id": "n0",
+        "kind": "query",
+        "query_id": "in_line_0",
+        "yes_child": "n1",
+        "no_child": "n2"
+      }
+    ]
+  },
+  "A06_pg2_q4_plane_helly_gap": {
+    "instance_id": "A06_pg2_q4_plane_helly_gap",
+    "root_id": "n0",
+    "claimed_objective": "58/21",
+    "tree_nodes": [
+      {
+        "node_id": "n3",
+        "kind": "leaf",
+        "action_id": "line_7"
+      },
+      {
+        "node_id": "n4",
+        "kind": "leaf",
+        "action_id": "line_2"
+      },
+      {
+        "node_id": "n2",
+        "kind": "query",
+        "query_id": "in_line_7",
+        "yes_child": "n3",
+        "no_child": "n4"
+      },
+      {
+        "node_id": "n6",
+        "kind": "leaf",
+        "action_id": "line_5"
+      },
+      {
+        "node_id": "n7",
+        "kind": "leaf",
+        "action_id": "line_1"
+      },
+      {
+        "node_id": "n5",
+        "kind": "query",
+        "query_id": "in_line_5",
+        "yes_child": "n6",
+        "no_child": "n7"
+      },
+      {
+        "node_id": "n1",
+        "kind": "query",
+        "query_id": "bit_2",
+        "yes_child": "n2",
+        "no_child": "n5"
+      },
+      {
+        "node_id": "n9",
+        "kind": "leaf",
+        "action_id": "line_3"
+      },
+      {
+        "node_id": "n11",
+        "kind": "leaf",
+        "action_id": "line_0"
+      },
+      {
+        "node_id": "n12",
+        "kind": "leaf",
+        "action_id": "line_16"
+      },
+      {
+        "node_id": "n10",
+        "kind": "query",
+        "query_id": "in_line_0",
+        "yes_child": "n11",
+        "no_child": "n12"
+      },
+      {
+        "node_id": "n8",
+        "kind": "query",
+        "query_id": "in_line_3",
+        "yes_child": "n9",
+        "no_child": "n10"
+      },
+      {
+        "node_id": "n0",
+        "kind": "query",
+        "query_id": "bit_1",
+        "yes_child": "n1",
+        "no_child": "n8"
+      }
+    ]
+  },
+  "A07_thresh_runs_rich12": {
+    "instance_id": "A07_thresh_runs_rich12",
+    "root_id": "n0",
+    "claimed_objective": "5/3",
+    "tree_nodes": [
+      {
+        "node_id": "n1",
+        "kind": "leaf",
+        "action_id": "act_0"
+      },
+      {
+        "node_id": "n3",
+        "kind": "leaf",
+        "action_id": "act_1"
+      },
+      {
+        "node_id": "n4",
+        "kind": "leaf",
+        "action_id": "act_2"
+      },
+      {
+        "node_id": "n2",
+        "kind": "query",
+        "query_id": "le_7",
+        "yes_child": "n3",
+        "no_child": "n4"
+      },
+      {
+        "node_id": "n0",
+        "kind": "query",
+        "query_id": "le_3",
+        "yes_child": "n1",
+        "no_child": "n2"
+      }
+    ]
+  },
+  "A08_thresh_runs_poor5": {
+    "instance_id": "A08_thresh_runs_poor5",
+    "root_id": "n0",
+    "claimed_objective": "12/5",
+    "tree_nodes": [
+      {
+        "node_id": "n2",
+        "kind": "leaf",
+        "action_id": "act_0"
+      },
+      {
+        "node_id": "n3",
+        "kind": "leaf",
+        "action_id": "act_1"
+      },
+      {
+        "node_id": "n1",
+        "kind": "query",
+        "query_id": "le_0",
+        "yes_child": "n2",
+        "no_child": "n3"
+      },
+      {
+        "node_id": "n5",
+        "kind": "leaf",
+        "action_id": "act_0"
+      },
+      {
+        "node_id": "n7",
+        "kind": "leaf",
+        "action_id": "act_1"
+      },
+      {
+        "node_id": "n8",
+        "kind": "leaf",
+        "action_id": "act_0"
+      },
+      {
+        "node_id": "n6",
+        "kind": "query",
+        "query_id": "le_3",
+        "yes_child": "n7",
+        "no_child": "n8"
+      },
+      {
+        "node_id": "n4",
+        "kind": "query",
+        "query_id": "le_2",
+        "yes_child": "n5",
+        "no_child": "n6"
+      },
+      {
+        "node_id": "n0",
+        "kind": "query",
+        "query_id": "le_1",
+        "yes_child": "n1",
+        "no_child": "n4"
+      }
+    ]
+  },
+  "A09_weighted_fallback_shutoff": {
+    "instance_id": "A09_weighted_fallback_shutoff",
+    "root_id": "n0",
+    "claimed_objective": "27/10",
+    "tree_nodes": [
+      {
+        "node_id": "n1",
+        "kind": "leaf",
+        "action_id": "block_C"
+      },
+      {
+        "node_id": "n3",
+        "kind": "leaf",
+        "action_id": "block_A"
+      },
+      {
+        "node_id": "n4",
+        "kind": "leaf",
+        "action_id": "block_B"
+      },
+      {
+        "node_id": "n2",
+        "kind": "query",
+        "query_id": "q_low",
+        "yes_child": "n3",
+        "no_child": "n4"
+      },
+      {
+        "node_id": "n0",
+        "kind": "query",
+        "query_id": "q_high",
+        "yes_child": "n1",
+        "no_child": "n2"
+      }
+    ]
+  }
+}
