@@ -1,0 +1,322 @@
+{
+  "instance_id": "A05_pg2_q3_plane_helly_gap",
+  "problem_class": "helly_hypergraph_drd",
+  "title": "Projective Plane PG(2,3) Sufficiency Covering (|Theta|=13, G_pair=empty, chi=4)",
+  "canon_theorem_ref": "Theorem 25(2)(ii)",
+  "objective_mode": "expected_cost",
+  "num_states": 13,
+  "priors": [
+    "1/13",
+    "1/13",
+    "1/13",
+    "1/13",
+    "1/13",
+    "1/13",
+    "1/13",
+    "1/13",
+    "1/13",
+    "1/13",
+    "1/13",
+    "1/13",
+    "1/13"
+  ],
+  "safe_actions": [
+    {
+      "id": "line_0",
+      "covers": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "cost": "0"
+    },
+    {
+      "id": "line_1",
+      "covers": [
+        2,
+        5,
+        8,
+        12
+      ],
+      "cost": "0"
+    },
+    {
+      "id": "line_2",
+      "covers": [
+        1,
+        4,
+        7,
+        12
+      ],
+      "cost": "0"
+    },
+    {
+      "id": "line_3",
+      "covers": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "cost": "0"
+    },
+    {
+      "id": "line_4",
+      "covers": [
+        2,
+        4,
+        6,
+        11
+      ],
+      "cost": "0"
+    },
+    {
+      "id": "line_5",
+      "covers": [
+        1,
+        5,
+        6,
+        10
+      ],
+      "cost": "0"
+    },
+    {
+      "id": "line_6",
+      "covers": [
+        3,
+        4,
+        5,
+        9
+      ],
+      "cost": "0"
+    },
+    {
+      "id": "line_7",
+      "covers": [
+        2,
+        3,
+        7,
+        10
+      ],
+      "cost": "0"
+    },
+    {
+      "id": "line_8",
+      "covers": [
+        1,
+        3,
+        8,
+        11
+      ],
+      "cost": "0"
+    },
+    {
+      "id": "line_9",
+      "covers": [
+        0,
+        3,
+        6,
+        12
+      ],
+      "cost": "0"
+    },
+    {
+      "id": "line_10",
+      "covers": [
+        0,
+        5,
+        7,
+        11
+      ],
+      "cost": "0"
+    },
+    {
+      "id": "line_11",
+      "covers": [
+        0,
+        4,
+        8,
+        10
+      ],
+      "cost": "0"
+    },
+    {
+      "id": "line_12",
+      "covers": [
+        0,
+        1,
+        2,
+        9
+      ],
+      "cost": "0"
+    }
+  ],
+  "queries": [
+    {
+      "id": "in_line_0",
+      "yes_set": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "cost": "1"
+    },
+    {
+      "id": "in_line_1",
+      "yes_set": [
+        2,
+        5,
+        8,
+        12
+      ],
+      "cost": "1"
+    },
+    {
+      "id": "in_line_2",
+      "yes_set": [
+        1,
+        4,
+        7,
+        12
+      ],
+      "cost": "1"
+    },
+    {
+      "id": "in_line_3",
+      "yes_set": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "cost": "1"
+    },
+    {
+      "id": "in_line_4",
+      "yes_set": [
+        2,
+        4,
+        6,
+        11
+      ],
+      "cost": "1"
+    },
+    {
+      "id": "in_line_5",
+      "yes_set": [
+        1,
+        5,
+        6,
+        10
+      ],
+      "cost": "1"
+    },
+    {
+      "id": "in_line_6",
+      "yes_set": [
+        3,
+        4,
+        5,
+        9
+      ],
+      "cost": "1"
+    },
+    {
+      "id": "in_line_7",
+      "yes_set": [
+        2,
+        3,
+        7,
+        10
+      ],
+      "cost": "1"
+    },
+    {
+      "id": "in_line_8",
+      "yes_set": [
+        1,
+        3,
+        8,
+        11
+      ],
+      "cost": "1"
+    },
+    {
+      "id": "in_line_9",
+      "yes_set": [
+        0,
+        3,
+        6,
+        12
+      ],
+      "cost": "1"
+    },
+    {
+      "id": "in_line_10",
+      "yes_set": [
+        0,
+        5,
+        7,
+        11
+      ],
+      "cost": "1"
+    },
+    {
+      "id": "in_line_11",
+      "yes_set": [
+        0,
+        4,
+        8,
+        10
+      ],
+      "cost": "1"
+    },
+    {
+      "id": "in_line_12",
+      "yes_set": [
+        0,
+        1,
+        2,
+        9
+      ],
+      "cost": "1"
+    },
+    {
+      "id": "bit_1",
+      "yes_set": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11
+      ],
+      "cost": "1"
+    },
+    {
+      "id": "bit_2",
+      "yes_set": [
+        2,
+        3,
+        6,
+        7,
+        10,
+        11
+      ],
+      "cost": "1"
+    },
+    {
+      "id": "bit_4",
+      "yes_set": [
+        4,
+        5,
+        6,
+        7,
+        12
+      ],
+      "cost": "1"
+    }
+  ]
+}

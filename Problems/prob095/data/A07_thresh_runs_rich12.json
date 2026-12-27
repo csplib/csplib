@@ -1,0 +1,188 @@
+{
+  "instance_id": "A07_thresh_runs_rich12",
+  "problem_class": "helly_hypergraph_drd",
+  "title": "Theorem 26(2) Rich-Entropy 3-Run Chain (|Omega|=12)",
+  "canon_theorem_ref": "Theorem 26",
+  "objective_mode": "expected_cost",
+  "num_states": 12,
+  "priors": [
+    "1/12",
+    "1/12",
+    "1/12",
+    "1/12",
+    "1/12",
+    "1/12",
+    "1/12",
+    "1/12",
+    "1/12",
+    "1/12",
+    "1/12",
+    "1/12"
+  ],
+  "safe_actions": [
+    {
+      "id": "act_0",
+      "covers": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "cost": "0"
+    },
+    {
+      "id": "act_1",
+      "covers": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "cost": "0"
+    },
+    {
+      "id": "act_2",
+      "covers": [
+        8,
+        9,
+        10,
+        11
+      ],
+      "cost": "0"
+    }
+  ],
+  "queries": [
+    {
+      "id": "le_0",
+      "yes_set": [
+        0
+      ],
+      "cost": "1"
+    },
+    {
+      "id": "le_1",
+      "yes_set": [
+        0,
+        1
+      ],
+      "cost": "1"
+    },
+    {
+      "id": "le_2",
+      "yes_set": [
+        0,
+        1,
+        2
+      ],
+      "cost": "1"
+    },
+    {
+      "id": "le_3",
+      "yes_set": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "cost": "1"
+    },
+    {
+      "id": "le_4",
+      "yes_set": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cost": "1"
+    },
+    {
+      "id": "le_5",
+      "yes_set": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "cost": "1"
+    },
+    {
+      "id": "le_6",
+      "yes_set": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "cost": "1"
+    },
+    {
+      "id": "le_7",
+      "yes_set": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "cost": "1"
+    },
+    {
+      "id": "le_8",
+      "yes_set": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "cost": "1"
+    },
+    {
+      "id": "le_9",
+      "yes_set": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "cost": "1"
+    },
+    {
+      "id": "le_10",
+      "yes_set": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "cost": "1"
+    }
+  ]
+}

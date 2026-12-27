@@ -1,0 +1,171 @@
+{
+  "instance_id": "A09_weighted_fallback_shutoff",
+  "problem_class": "helly_hypergraph_drd",
+  "title": "Weighted Sufficiency Hypergraph with Universal Safe Fallback (Berger Support Letter)",
+  "canon_theorem_ref": "Theorem 25(1)",
+  "objective_mode": "expected_cost",
+  "num_states": 9,
+  "priors": [
+    "1/45",
+    "2/45",
+    "1/15",
+    "4/45",
+    "1/9",
+    "2/15",
+    "7/45",
+    "8/45",
+    "1/5"
+  ],
+  "safe_actions": [
+    {
+      "id": "universal_fallback",
+      "covers": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "cost": "6"
+    },
+    {
+      "id": "block_A",
+      "covers": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "cost": "1"
+    },
+    {
+      "id": "block_B",
+      "covers": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "cost": "1"
+    },
+    {
+      "id": "block_C",
+      "covers": [
+        6,
+        7,
+        8,
+        0
+      ],
+      "cost": "1"
+    },
+    {
+      "id": "exact_0",
+      "covers": [
+        0
+      ],
+      "cost": "0"
+    },
+    {
+      "id": "exact_1",
+      "covers": [
+        1
+      ],
+      "cost": "0"
+    },
+    {
+      "id": "exact_2",
+      "covers": [
+        2
+      ],
+      "cost": "0"
+    },
+    {
+      "id": "exact_3",
+      "covers": [
+        3
+      ],
+      "cost": "0"
+    },
+    {
+      "id": "exact_4",
+      "covers": [
+        4
+      ],
+      "cost": "0"
+    },
+    {
+      "id": "exact_5",
+      "covers": [
+        5
+      ],
+      "cost": "0"
+    },
+    {
+      "id": "exact_6",
+      "covers": [
+        6
+      ],
+      "cost": "0"
+    },
+    {
+      "id": "exact_7",
+      "covers": [
+        7
+      ],
+      "cost": "0"
+    },
+    {
+      "id": "exact_8",
+      "covers": [
+        8
+      ],
+      "cost": "0"
+    }
+  ],
+  "queries": [
+    {
+      "id": "q_low",
+      "yes_set": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "cost": "3/2"
+    },
+    {
+      "id": "q_mid",
+      "yes_set": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "cost": "3/2"
+    },
+    {
+      "id": "q_high",
+      "yes_set": [
+        6,
+        7,
+        8
+      ],
+      "cost": "1"
+    },
+    {
+      "id": "q_even",
+      "yes_set": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "cost": "2"
+    }
+  ]
+}

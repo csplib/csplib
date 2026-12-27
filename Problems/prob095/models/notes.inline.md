@@ -1,0 +1,1 @@
+Run `python3 models/verify_helly_drd.py` to audit all nine benchmark instances (`A01`–`A09`) against `results/baseline_certificates.json` in exact arbitrary-precision rational arithmetic (`fractions.Fraction`).

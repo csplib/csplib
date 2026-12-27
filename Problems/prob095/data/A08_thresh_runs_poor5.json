@@ -1,0 +1,70 @@
+{
+  "instance_id": "A08_thresh_runs_poor5",
+  "problem_class": "helly_hypergraph_drd",
+  "title": "Theorem 26(2) Low-Entropy 5-Run Alternating Chain (|Omega|=5)",
+  "canon_theorem_ref": "Theorem 26",
+  "objective_mode": "expected_cost",
+  "num_states": 5,
+  "priors": [
+    "1/5",
+    "1/5",
+    "1/5",
+    "1/5",
+    "1/5"
+  ],
+  "safe_actions": [
+    {
+      "id": "act_0",
+      "covers": [
+        0,
+        2,
+        4
+      ],
+      "cost": "0"
+    },
+    {
+      "id": "act_1",
+      "covers": [
+        1,
+        3
+      ],
+      "cost": "0"
+    }
+  ],
+  "queries": [
+    {
+      "id": "le_0",
+      "yes_set": [
+        0
+      ],
+      "cost": "1"
+    },
+    {
+      "id": "le_1",
+      "yes_set": [
+        0,
+        1
+      ],
+      "cost": "1"
+    },
+    {
+      "id": "le_2",
+      "yes_set": [
+        0,
+        1,
+        2
+      ],
+      "cost": "1"
+    },
+    {
+      "id": "le_3",
+      "yes_set": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "cost": "1"
+    }
+  ]
+}
